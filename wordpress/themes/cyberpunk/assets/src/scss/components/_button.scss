@@ -1,0 +1,60 @@
+@use '../tokens/primitives/breakpoints' as breakpoints;
+
+.c-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--cp-space-2);
+  padding: var(--cp-button-padding-y) var(--cp-button-padding-x);
+  border: 0;
+  border-radius: var(--cp-button-radius);
+  font-family: var(--cp-button-font-family);
+  font-size: var(--cp-button-font-size);
+  font-weight: var(--cp-button-font-weight);
+  line-height: 1;
+  text-decoration: none;
+  background-color: var(--cp-button-bg-default);
+  color: var(--cp-button-text-default);
+  cursor: pointer;
+  transition: filter 0.2s ease, transform 0.2s ease;
+}
+
+.c-button:hover {
+  filter: brightness(0.95);
+}
+
+.c-button:active {
+  transform: translateY(1px);
+}
+
+.c-button:focus-visible {
+  outline: 2px solid var(--cp-color-text-accent);
+  outline-offset: 2px;
+}
+
+.c-button:disabled,
+.c-button[aria-disabled='true'] {
+  opacity: 0.6;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.c-button--primary {
+  background-color: var(--cp-button-bg-primary);
+  color: var(--cp-button-text-primary);
+}
+
+.c-button--dark {
+  background-color: var(--cp-button-bg-default);
+  color: var(--cp-button-text-default);
+}
+
+.c-button--large {
+  font-size: var(--cp-font-size-20);
+}
+
+@include breakpoints.cp-up(md) {
+  .c-button--large {
+    font-size: var(--cp-button-font-size-large);
+  }
+}

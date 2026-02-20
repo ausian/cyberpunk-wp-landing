@@ -1,0 +1,36 @@
+@use '../tokens/primitives/breakpoints' as breakpoints;
+
+:root {
+  --cp-container-max-width: 1280px;
+  --cp-container-narrow-max-width: 1060px;
+  --cp-container-padding-x-mobile: 10px;
+  --cp-container-padding-x-tablet: 25px;
+  --cp-container-padding-x-desktop: 30px;
+}
+
+.c-container {
+  width: min(100%, var(--cp-container-max-width));
+  margin-inline: auto;
+  padding-inline: var(--cp-container-padding-x-mobile);
+}
+
+.c-container--narrow {
+  width: min(100%, var(--cp-container-narrow-max-width));
+}
+
+.c-container--full {
+  width: 100%;
+  max-width: none;
+}
+
+@include breakpoints.cp-up(md) {
+  .c-container {
+    padding-inline: var(--cp-container-padding-x-tablet);
+  }
+}
+
+@include breakpoints.cp-up(lg) {
+  .c-container {
+    padding-inline: var(--cp-container-padding-x-desktop);
+  }
+}

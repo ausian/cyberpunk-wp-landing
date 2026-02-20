@@ -1,0 +1,41 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--cp-text-body-font-family);
+  font-size: var(--cp-text-body-font-size);
+  line-height: var(--cp-text-body-line-height);
+  color: var(--cp-color-text-primary);
+  background-color: var(--cp-surface-page);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin: 0;
+  font-family: var(--cp-text-heading-font-family);
+  font-weight: var(--cp-font-weight-regular);
+  line-height: var(--cp-text-heading-line-height);
+}
+
+.c-text {
+  max-width: 59.5rem;
+}
+
+.c-editor-content b,
+.c-editor-content strong {
+  color: var(--cp-color-brand-cyan);
+  font-weight: var(--cp-font-weight-bold);
+}

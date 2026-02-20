@@ -1,0 +1,33 @@
+{
+  "assets/fonts/archangelsk.woff2": {
+    "file": "assets/archangelsk.xeEQ_O3M.woff2",
+    "src": "assets/fonts/archangelsk.woff2"
+  },
+  "assets/fonts/roboto-bold.ttf": {
+    "file": "assets/roboto-bold.yTHeQuef.ttf",
+    "src": "assets/fonts/roboto-bold.ttf"
+  },
+  "assets/fonts/roboto-light.ttf": {
+    "file": "assets/roboto-light.BsZ710iL.ttf",
+    "src": "assets/fonts/roboto-light.ttf"
+  },
+  "assets/fonts/roboto-regular.ttf": {
+    "file": "assets/roboto-regular.CN_pkOMA.ttf",
+    "src": "assets/fonts/roboto-regular.ttf"
+  },
+  "assets/src/js/main.js": {
+    "file": "assets/main.DSmj8Awe.js",
+    "name": "main",
+    "src": "assets/src/js/main.js",
+    "isEntry": true,
+    "css": [
+      "assets/main.D7NCml6S.css"
+    ],
+    "assets": [
+      "assets/roboto-light.BsZ710iL.ttf",
+      "assets/roboto-regular.CN_pkOMA.ttf",
+      "assets/roboto-bold.yTHeQuef.ttf",
+      "assets/archangelsk.xeEQ_O3M.woff2"
+    ]
+  }
+}

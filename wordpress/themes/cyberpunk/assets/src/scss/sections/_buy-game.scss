@@ -1,0 +1,107 @@
+@use '../tokens/primitives/breakpoints' as breakpoints;
+
+.s-buy-game {
+  background: var(--cp-color-neutral-950);
+  color: var(--cp-color-text-inverse);
+}
+
+.s-buy-game__media,
+.s-buy-game__picture,
+.s-buy-game__picture img {
+  display: block;
+  width: 100%;
+}
+
+.s-buy-game__picture img {
+  height: 12.375rem;
+  object-fit: cover;
+}
+
+.s-buy-game__content {
+  background: var(--cp-color-neutral-950);
+}
+
+.s-buy-game__container {
+  padding-block: var(--cp-space-8);
+  padding-inline: var(--cp-space-exception-12);
+}
+
+.s-buy-game__content .c-heading--section {
+  margin-bottom: var(--cp-space-exception-25);
+  color: var(--cp-color-text-inverse);
+}
+
+.s-buy-game__icon-list {
+  --cp-icon-list-title-color: var(--cp-color-brand-cyan);
+  --cp-icon-list-title-font-size: var(--cp-font-size-20);
+  --cp-icon-list-title-font-weight: var(--cp-font-weight-bold);
+  --cp-icon-list-item-font-size: var(--cp-font-size-16);
+  margin-bottom: var(--cp-space-8);
+}
+
+.s-buy-game__platforms-title {
+  margin: 0 0 var(--cp-space-exception-25);
+  color: var(--cp-color-brand-cyan);
+  font-family: var(--cp-font-family-body);
+  font-size: var(--cp-font-size-20);
+  font-weight: var(--cp-font-weight-bold);
+  line-height: var(--cp-line-height-tight);
+}
+
+.s-buy-game__platforms-image img {
+  display: block;
+  width: 100%;
+  height: 7.8125rem;
+  object-fit: contain;
+  object-position: left center;
+}
+
+.s-buy-game__platforms-fallback {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--cp-space-4) var(--cp-space-6);
+  color: var(--cp-color-brand-yellow);
+  font-size: var(--cp-font-size-24);
+  font-weight: var(--cp-font-weight-bold);
+}
+
+@include breakpoints.cp-up(md) {
+  .s-buy-game {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: stretch;
+  }
+
+  .s-buy-game__media {
+    height: 100%;
+  }
+
+  .s-buy-game__picture,
+  .s-buy-game__picture img {
+    height: 100%;
+  }
+
+  .s-buy-game__container {
+    padding-block: var(--cp-space-10);
+    padding-inline: var(--cp-container-padding-x-tablet);
+  }
+
+  .s-buy-game__icon-list {
+    --cp-icon-list-item-font-size: var(--cp-font-size-18);
+  }
+
+  .s-buy-game__platforms-image img {
+    width: min(100%, 20rem);
+    height: auto;
+    max-height: none;
+  }
+}
+
+@include breakpoints.cp-up(lg) {
+  .s-buy-game__container {
+    padding-inline: var(--cp-container-padding-x-desktop);
+  }
+}

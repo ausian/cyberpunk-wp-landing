@@ -1,0 +1,49 @@
+@use '../tokens/primitives/breakpoints' as breakpoints;
+
+.c-icon-list {
+  --cp-icon-list-title-color: var(--cp-color-brand-cyan);
+  --cp-icon-list-title-font-size: var(--cp-font-size-20);
+  --cp-icon-list-title-font-weight: var(--cp-font-weight-bold);
+  --cp-icon-list-title-line-height: var(--cp-line-height-tight);
+  --cp-icon-list-items-gap: var(--cp-space-4);
+  --cp-icon-list-item-gap: 1.125rem;
+  --cp-icon-list-item-font-size: var(--cp-font-size-16);
+}
+
+.c-icon-list__title {
+  margin: 0 0 var(--cp-space-exception-25);
+  color: var(--cp-icon-list-title-color);
+  font-family: var(--cp-font-family-body);
+  font-size: var(--cp-icon-list-title-font-size);
+  font-weight: var(--cp-icon-list-title-font-weight);
+  line-height: var(--cp-icon-list-title-line-height);
+}
+
+.c-icon-list__items {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: var(--cp-icon-list-items-gap);
+}
+
+.c-icon-list__item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--cp-icon-list-item-gap);
+  font-size: var(--cp-icon-list-item-font-size);
+  line-height: var(--cp-line-height-normal);
+}
+
+.c-icon-list__icon {
+  width: 1.5rem;
+  height: 1.5rem;
+  flex: 0 0 auto;
+  object-fit: contain;
+}
+
+@include breakpoints.cp-up(md) {
+  .c-icon-list {
+    --cp-icon-list-item-font-size: var(--cp-font-size-18);
+  }
+}

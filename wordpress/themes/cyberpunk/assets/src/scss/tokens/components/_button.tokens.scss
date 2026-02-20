@@ -1,0 +1,24 @@
+:root {
+  --cp-button-font-family: var(--cp-font-family-body);
+  --cp-button-font-size: 1.125rem;
+  --cp-button-font-size-large: 1.5rem;
+  --cp-button-font-weight: var(--cp-font-weight-bold);
+  --cp-button-padding-y: var(--cp-space-4);
+  --cp-button-padding-x: var(--cp-space-10);
+  --cp-button-radius: var(--cp-radius-none);
+
+  --cp-button-bg-default: var(--cp-color-neutral-950);
+  --cp-button-text-default: var(--cp-color-text-highlight);
+  --cp-button-bg-primary: var(--cp-color-brand-yellow);
+  --cp-button-text-primary: var(--cp-color-neutral-950);
+
+  /* Backward compatibility aliases */
+  --cp-button-primary-bg: var(--cp-button-bg-primary);
+  --cp-button-primary-text: var(--cp-button-text-primary);
+  --cp-button-primary-font-family: var(--cp-button-font-family);
+  --cp-button-primary-font-size: var(--cp-button-font-size);
+  --cp-button-primary-font-weight: var(--cp-button-font-weight);
+  --cp-button-primary-padding-y: var(--cp-button-padding-y);
+  --cp-button-primary-padding-x: var(--cp-button-padding-x);
+  --cp-button-primary-radius: var(--cp-button-radius);
+}

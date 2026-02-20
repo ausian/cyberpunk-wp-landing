@@ -1,0 +1,51 @@
+@use '../tokens/primitives/breakpoints' as breakpoints;
+
+.c-heading {
+  margin: 0;
+  font-family: var(--cp-text-heading-font-family);
+  line-height: var(--cp-text-heading-line-height);
+  color: var(--cp-color-text-primary);
+  font-weight: var(--cp-font-weight-regular);
+}
+
+.c-heading--display {
+  font-size: var(--cp-font-size-32);
+  line-height: var(--cp-hero-title-line-height);
+}
+
+.c-heading--section {
+  font-size: var(--cp-font-size-32);
+}
+
+.c-heading--subsection {
+  font-size: var(--cp-font-size-24);
+}
+
+@include breakpoints.cp-up(md) {
+  .c-heading--display {
+    font-size: var(--cp-font-size-64);
+  }
+
+  .c-heading--section {
+    font-size: var(--cp-hero-title-font-size);
+    line-height: calc(var(--cp-hero-title-line-height) / 1.2);
+  }
+
+  .c-heading--subsection {
+    font-size: var(--cp-font-size-32);
+  }
+}
+
+@include breakpoints.cp-up(lg) {
+  .c-heading--display {
+    font-size: var(--cp-font-size-64);
+  }
+
+  .c-heading--section {
+    font-size: var(--cp-hero-title-font-size);
+  }
+
+  .c-heading--subsection {
+    font-size: var(--cp-font-size-32);
+  }
+}

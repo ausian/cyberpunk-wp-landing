@@ -1,0 +1,15 @@
+{
+  "name": "cyberpunk-theme",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "vite build",
+    "dev": "vite build --watch",
+    "clean": "rm -rf assets/dist"
+  },
+  "devDependencies": {
+    "sass": "^1.93.2",
+    "vite": "^7.1.9"
+  }
+}

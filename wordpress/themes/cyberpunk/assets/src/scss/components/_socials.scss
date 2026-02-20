@@ -1,0 +1,38 @@
+@use '../tokens/primitives/breakpoints' as breakpoints;
+
+.c-socials__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--cp-space-4);
+}
+
+.c-socials li {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+}
+
+.c-socials__link {
+  color: inherit;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@include breakpoints.cp-up(md) {
+  .c-socials__list {
+    gap: var(--cp-space-6);
+  }
+}
+
+@include breakpoints.cp-up(lg) {
+  .c-socials__list {
+    gap: var(--cp-space-8);
+  }
+}

@@ -1,0 +1,115 @@
+<?php
+
+declare(strict_types=1);
+
+if (!defined('ABSPATH')) {
+    exit;
+}
+
+$hero_logo = get_field('hero_logo');
+$hero_icons = get_field('hero_icons');
+$hero_badge_title = get_field('hero_badge_title');
+$hero_badge_button = get_field('hero_badge_button');
+$hero_background = get_field('hero_background');
+
+$hero_title = is_string($hero_badge_title) && $hero_badge_title !== '' ? $hero_badge_title : 'Доступно на всех платформах';
+
+$hero_button_url = '#buy-game';
+$hero_button_label = 'Узнать больше';
+$hero_button_target = '_self';
+
+if (is_array($hero_badge_button)) {
+    if (!empty($hero_badge_button['url']) && is_string($hero_badge_button['url'])) {
+        $hero_button_url = $hero_badge_button['url'];
+    }
+
+    if (!empty($hero_badge_button['title']) && is_string($hero_badge_button['title'])) {
+        $hero_button_label = $hero_badge_button['title'];
+    }
+
+    if (!empty($hero_badge_button['target']) && is_string($hero_badge_button['target'])) {
+        $hero_button_target = $hero_badge_button['target'];
+    }
+}
+
+// ACF clone (display=group) обычно возвращает массив под ключом hero_background.
+$bg_mobile = is_array($hero_background) && isset($hero_background['mobile_image']) && is_array($hero_background['mobile_image']) ? $hero_background['mobile_image'] : null;
+$bg_tablet = is_array($hero_background) && isset($hero_background['tablet_image']) && is_array($hero_background['tablet_image']) ? $hero_background['tablet_image'] : null;
+$bg_desktop = is_array($hero_background) && isset($hero_background['desktop_image']) && is_array($hero_background['desktop_image']) ? $hero_background['desktop_image'] : null;
+
+$bg_desktop_url = is_array($bg_desktop) && !empty($bg_desktop['url']) ? (string) $bg_desktop['url'] : '';
+$bg_tablet_url = is_array($bg_tablet) && !empty($bg_tablet['url']) ? (string) $bg_tablet['url'] : '';
+$bg_mobile_url = is_array($bg_mobile) && !empty($bg_mobile['url']) ? (string) $bg_mobile['url'] : '';
+
+$bg_img_url = $bg_desktop_url !== '' ? $bg_desktop_url : ($bg_tablet_url !== '' ? $bg_tablet_url : $bg_mobile_url);
+$bg_alt = is_array($bg_desktop) && !empty($bg_desktop['alt']) ? (string) $bg_desktop['alt'] : $hero_title;
+?>
+<section class="s-hero" aria-labelledby="hero-title">
+    <?php if ($bg_img_url !== '') : ?>
+        <div class="s-hero__media" aria-hidden="true">
+            <picture class="s-hero__picture">
+                <?php if ($bg_mobile_url !== '') : ?>
+                    <source media="(max-width: 767px)" srcset="<?php echo esc_url($bg_mobile_url); ?>">
+                <?php endif; ?>
+
+                <?php if ($bg_tablet_url !== '') : ?>
+                    <source media="(max-width: 1279px)" srcset="<?php echo esc_url($bg_tablet_url); ?>">
+                <?php endif; ?>
+
+                <img src="<?php echo esc_url($bg_img_url); ?>" alt="<?php echo esc_attr($bg_alt); ?>" loading="lazy" decoding="async">
+            </picture>
+        </div>
+    <?php endif; ?>
+
+    <div class="c-container s-hero__container">
+        <header class="s-hero__topbar">
+            <a class="s-hero__brand" href="<?php echo esc_url(home_url('/')); ?>" aria-label="На главную">
+                <?php if (is_array($hero_logo) && !empty($hero_logo['url'])) : ?>
+                    <img src="<?php echo esc_url((string) $hero_logo['url']); ?>" alt="<?php echo esc_attr(!empty($hero_logo['alt']) ? (string) $hero_logo['alt'] : get_bloginfo('name')); ?>" loading="lazy" decoding="async">
+                <?php else : ?>
+                    <?php bloginfo('name'); ?>
+                <?php endif; ?>
+            </a>
+            <nav class="c-socials" aria-label="Социальные сети">
+                <ul class="c-socials__list">
+                    <?php if (is_array($hero_icons) && !empty($hero_icons)) : ?>
+                        <?php foreach ($hero_icons as $icon_row) : ?>
+                            <?php
+                            $icon = isset($icon_row['icon']) && is_array($icon_row['icon']) ? $icon_row['icon'] : null;
+                            $link = isset($icon_row['link']) && is_array($icon_row['link']) ? $icon_row['link'] : null;
+
+                            $icon_url = is_array($icon) && !empty($icon['url']) ? (string) $icon['url'] : '';
+                            $icon_alt = is_array($icon) && !empty($icon['alt']) ? (string) $icon['alt'] : 'Иконка';
+
+                            $link_url = is_array($link) && !empty($link['url']) ? (string) $link['url'] : '#';
+                            $link_title = is_array($link) && !empty($link['title']) ? (string) $link['title'] : 'Соцсеть';
+                            $link_target = is_array($link) && !empty($link['target']) ? (string) $link['target'] : '_self';
+                            ?>
+                            <li>
+                                <a class="c-socials__link" href="<?php echo esc_url($link_url); ?>" target="<?php echo esc_attr($link_target); ?>" aria-label="<?php echo esc_attr($link_title); ?>">
+                                    <?php if ($icon_url !== '') : ?>
+                                        <img src="<?php echo esc_url($icon_url); ?>" alt="<?php echo esc_attr($icon_alt); ?>" loading="lazy" decoding="async">
+                                    <?php else : ?>
+                                        <?php echo esc_html($link_title); ?>
+                                    <?php endif; ?>
+                                </a>
+                            </li>
+                        <?php endforeach; ?>
+                    <?php else : ?>
+                        <li><a class="c-socials__link" href="#" aria-label="YouTube">YT</a></li>
+                        <li><a class="c-socials__link" href="#" aria-label="VK">VK</a></li>
+                        <li><a class="c-socials__link" href="#" aria-label="Facebook">FB</a></li>
+                        <li><a class="c-socials__link" href="#" aria-label="X">X</a></li>
+                        <li><a class="c-socials__link" href="#" aria-label="Twitch">TW</a></li>
+                        <li><a class="c-socials__link" href="#" aria-label="Instagram">IG</a></li>
+                    <?php endif; ?>
+                </ul>
+            </nav>
+        </header>
+
+        <div class="s-hero__badge">
+            <h1 id="hero-title" class="c-heading c-heading--display"><?php echo wp_kses($hero_title, ['br' => []]); ?></h1>
+            <a class="c-button c-button--large" href="<?php echo esc_url($hero_button_url); ?>" target="<?php echo esc_attr($hero_button_target); ?>"><?php echo esc_html($hero_button_label); ?></a>
+        </div>
+    </div>
+</section>
