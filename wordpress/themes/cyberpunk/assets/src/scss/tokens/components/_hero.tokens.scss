@@ -1,7 +1,6 @@
 :root {
   --cp-hero-badge-bg: var(--cp-color-brand-yellow);
   --cp-hero-badge-text: var(--cp-color-neutral-950);
-  --cp-hero-badge-radius: var(--cp-radius-none);
   --cp-hero-badge-clip: var(--cp-clip-corner-lg);
   --cp-hero-badge-corner-mobile-size: 30px;
   --cp-hero-badge-clip-mobile: polygon(
@@ -13,7 +12,6 @@
     0 var(--cp-hero-badge-corner-mobile-size)
   );
 
-  --cp-hero-title-font-family: var(--cp-font-family-display);
   --cp-hero-title-font-size: var(--cp-font-size-64);
   --cp-hero-title-line-height: var(--cp-line-height-tight);
 }

@@ -88,22 +88,29 @@ $copyright = is_string($footer_copyright) && $footer_copyright !== ''
     ? $footer_copyright
     : 'CD PROJEKT®, Cyberpunk®, Cyberpunk 2077®';
 ?>
-<section class="s-site-footer" aria-label="Информация и ссылки">
-    <div class="s-site-footer__top">
-        <div class="c-container s-site-footer__container">
-            <div class="s-site-footer__logos" aria-label="Логотипы">
-                <?php foreach ($parsed_logos as $logo) : ?>
-                    <img src="<?php echo esc_url($logo['url']); ?>" alt="<?php echo esc_attr($logo['alt']); ?>" loading="lazy" decoding="async">
-                <?php endforeach; ?>
+<footer class="s-site-footer" aria-label="Информация и ссылки">
+    <?php if (!empty($parsed_logos)) : ?>
+        <div class="s-site-footer__top">
+            <div class="c-container s-site-footer__container">
+                <div class="s-site-footer__logos">
+                    <?php foreach ($parsed_logos as $logo) : ?>
+                        <img src="<?php echo esc_url($logo['url']); ?>" alt="<?php echo esc_attr($logo['alt']); ?>" loading="lazy" decoding="async">
+                    <?php endforeach; ?>
+                </div>
             </div>
         </div>
-    </div>
+    <?php endif; ?>
 
     <div class="s-site-footer__middle">
         <div class="c-container s-site-footer__container">
             <nav class="s-site-footer__links" aria-label="Юридическая информация">
                 <?php foreach ($parsed_links as $link) : ?>
-                    <a href="<?php echo esc_url($link['url']); ?>" target="<?php echo esc_attr($link['target']); ?>"><?php echo esc_html($link['title']); ?></a>
+                    <?php $link_rel = $link['target'] === '_blank' ? 'noopener noreferrer' : ''; ?>
+                    <a
+                        href="<?php echo esc_url($link['url']); ?>"
+                        target="<?php echo esc_attr($link['target']); ?>"
+                        <?php if ($link_rel !== '') : ?>rel="<?php echo esc_attr($link_rel); ?>"<?php endif; ?>
+                    ><?php echo esc_html($link['title']); ?></a>
                 <?php endforeach; ?>
             </nav>
         </div>
@@ -114,4 +121,4 @@ $copyright = is_string($footer_copyright) && $footer_copyright !== ''
             <p class="s-site-footer__copyright"><?php echo esc_html($copyright); ?></p>
         </div>
     </div>
-</section>
+</footer>

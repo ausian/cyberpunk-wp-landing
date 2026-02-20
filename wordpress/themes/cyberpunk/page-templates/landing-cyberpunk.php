@@ -12,7 +12,7 @@ if (!defined('ABSPATH')) {
 
 get_header();
 ?>
-<main id="primary" class="cp-landing" role="main">
+<main id="primary" class="cp-landing">
     <?php get_template_part('template-parts/sections/hero'); ?>
     <?php get_template_part('template-parts/sections/intro'); ?>
     <?php get_template_part('template-parts/sections/promo-form'); ?>

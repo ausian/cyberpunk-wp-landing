@@ -11,14 +11,4 @@
   --cp-button-text-default: var(--cp-color-text-highlight);
   --cp-button-bg-primary: var(--cp-color-brand-yellow);
   --cp-button-text-primary: var(--cp-color-neutral-950);
-
-  /* Backward compatibility aliases */
-  --cp-button-primary-bg: var(--cp-button-bg-primary);
-  --cp-button-primary-text: var(--cp-button-text-primary);
-  --cp-button-primary-font-family: var(--cp-button-font-family);
-  --cp-button-primary-font-size: var(--cp-button-font-size);
-  --cp-button-primary-font-weight: var(--cp-button-font-weight);
-  --cp-button-primary-padding-y: var(--cp-button-padding-y);
-  --cp-button-primary-padding-x: var(--cp-button-padding-x);
-  --cp-button-primary-radius: var(--cp-button-radius);
 }

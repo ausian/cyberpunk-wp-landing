@@ -49,7 +49,7 @@ $bg_alt = is_array($bg_desktop) && !empty($bg_desktop['alt']) ? (string) $bg_des
         <div class="s-hero__media" aria-hidden="true">
             <picture class="s-hero__picture">
                 <?php if ($bg_mobile_url !== '') : ?>
-                    <source media="(max-width: 767px)" srcset="<?php echo esc_url($bg_mobile_url); ?>">
+                    <source media="(max-width: 425px)" srcset="<?php echo esc_url($bg_mobile_url); ?>">
                 <?php endif; ?>
 
                 <?php if ($bg_tablet_url !== '') : ?>
@@ -73,20 +73,28 @@ $bg_alt = is_array($bg_desktop) && !empty($bg_desktop['alt']) ? (string) $bg_des
             <nav class="c-socials" aria-label="Социальные сети">
                 <ul class="c-socials__list">
                     <?php if (is_array($hero_icons) && !empty($hero_icons)) : ?>
-                        <?php foreach ($hero_icons as $icon_row) : ?>
+                        <?php foreach ($hero_icons as $index => $icon_row) : ?>
                             <?php
+                            $icon_number = is_int($index) ? $index + 1 : 1;
                             $icon = isset($icon_row['icon']) && is_array($icon_row['icon']) ? $icon_row['icon'] : null;
                             $link = isset($icon_row['link']) && is_array($icon_row['link']) ? $icon_row['link'] : null;
 
                             $icon_url = is_array($icon) && !empty($icon['url']) ? (string) $icon['url'] : '';
-                            $icon_alt = is_array($icon) && !empty($icon['alt']) ? (string) $icon['alt'] : 'Иконка';
+                            $icon_alt = is_array($icon) && !empty($icon['alt']) ? (string) $icon['alt'] : 'Иконка ' . $icon_number;
 
                             $link_url = is_array($link) && !empty($link['url']) ? (string) $link['url'] : '#';
-                            $link_title = is_array($link) && !empty($link['title']) ? (string) $link['title'] : 'Соцсеть';
+                            $link_title = is_array($link) && !empty($link['title']) ? (string) $link['title'] : $icon_alt;
                             $link_target = is_array($link) && !empty($link['target']) ? (string) $link['target'] : '_self';
+                            $link_rel = $link_target === '_blank' ? 'noopener noreferrer' : '';
                             ?>
                             <li>
-                                <a class="c-socials__link" href="<?php echo esc_url($link_url); ?>" target="<?php echo esc_attr($link_target); ?>" aria-label="<?php echo esc_attr($link_title); ?>">
+                                <a
+                                    class="c-socials__link"
+                                    href="<?php echo esc_url($link_url); ?>"
+                                    target="<?php echo esc_attr($link_target); ?>"
+                                    <?php if ($link_rel !== '') : ?>rel="<?php echo esc_attr($link_rel); ?>"<?php endif; ?>
+                                    aria-label="<?php echo esc_attr($link_title); ?>"
+                                >
                                     <?php if ($icon_url !== '') : ?>
                                         <img src="<?php echo esc_url($icon_url); ?>" alt="<?php echo esc_attr($icon_alt); ?>" loading="lazy" decoding="async">
                                     <?php else : ?>

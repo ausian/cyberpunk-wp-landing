@@ -26,6 +26,7 @@ cd wordpress/themes/cyberpunk
 npm install
 npm run build      # единоразовая сборка
 npm run dev        # watcher: пересобирает при изменении файлов
+npm run lint:scss  # проверка SCSS линтером
 ```
 
 Vite собирает ассеты в:

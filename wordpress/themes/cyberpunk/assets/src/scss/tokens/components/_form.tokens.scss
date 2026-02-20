@@ -1,9 +1,5 @@
 :root {
-  --cp-form-input-bg: transparent;
   --cp-form-input-text: var(--cp-color-text-inverse);
   --cp-form-input-border: 1px solid color-mix(in srgb, var(--cp-color-neutral-0) 35%, transparent);
-  --cp-form-input-placeholder: color-mix(in srgb, var(--cp-color-neutral-0) 60%, transparent);
-
-  --cp-form-label-font-size: var(--cp-font-size-14);
   --cp-form-input-font-size: var(--cp-font-size-16);
 }

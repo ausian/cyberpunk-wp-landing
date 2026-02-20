@@ -25,29 +25,43 @@ const initModal = () => {
         closeButton.focus();
       }
 
-      const closeModal = () => {
+      const closeModal = (returnFocus = true) => {
         modal.classList.remove('is-open');
         modal.setAttribute('aria-hidden', 'true');
         document.body.style.overflow = '';
-        if (button instanceof HTMLElement) {
+
+        if (returnFocus && button instanceof HTMLElement) {
           button.focus();
         }
-      };
 
-      modal.querySelectorAll('[data-modal-close]').forEach((el) => {
-        el.addEventListener('click', closeModal, { once: true });
-      });
+        cleanup();
+      };
 
       const onEsc = (keyboardEvent) => {
         if (keyboardEvent.key === 'Escape') {
-          closeModal();
-          document.removeEventListener('keydown', onEsc);
+          closeModal(true);
         }
       };
 
+      const onCloseClick = () => closeModal(true);
+      const onHashClick = () => closeModal(false);
+
+      const closeTargets = modal.querySelectorAll('[data-modal-close]');
+      const hashLinks = modal.querySelectorAll('a[href^="#"]');
+
+      const cleanup = () => {
+        document.removeEventListener('keydown', onEsc);
+        closeTargets.forEach((el) => el.removeEventListener('click', onCloseClick));
+        hashLinks.forEach((el) => el.removeEventListener('click', onHashClick));
+      };
+
       document.addEventListener('keydown', onEsc);
+      closeTargets.forEach((el) => el.addEventListener('click', onCloseClick));
+      hashLinks.forEach((el) => el.addEventListener('click', onHashClick));
     });
   });
 };
 
-document.addEventListener('DOMContentLoaded', initModal);
+document.addEventListener('DOMContentLoaded', () => {
+  initModal();
+});

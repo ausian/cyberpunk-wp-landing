@@ -16,12 +16,12 @@
     "src": "assets/fonts/roboto-regular.ttf"
   },
   "assets/src/js/main.js": {
-    "file": "assets/main.CuUOw6aj.js",
+    "file": "assets/main.BtL6lYQ2.js",
     "name": "main",
     "src": "assets/src/js/main.js",
     "isEntry": true,
     "css": [
-      "assets/main.BCKGLK7N.css"
+      "assets/main.1uXRM7sV.css"
     ],
     "assets": [
       "assets/roboto-light.BsZ710iL.ttf",
@@ -31,7 +31,7 @@
     ]
   },
   "assets/src/js/modal.js": {
-    "file": "assets/modal.D9rKShUu.js",
+    "file": "assets/modal.BWU87Qby.js",
     "name": "modal",
     "src": "assets/src/js/modal.js",
     "isEntry": true,

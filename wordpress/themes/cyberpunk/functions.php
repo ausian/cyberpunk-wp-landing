@@ -41,10 +41,22 @@ add_action('wp_enqueue_scripts', function (): void {
             );
         }
 
-        if (
-            is_page_template('page-templates/landing-cyberpunk.php') &&
-            !empty($manifest['assets/src/js/modal.js']['file'])
-        ) {
+        $is_landing_template = false;
+        $queried_id = get_queried_object_id();
+
+        if (is_int($queried_id) && $queried_id > 0) {
+            $template_slug = get_page_template_slug($queried_id);
+            $is_landing_template = $template_slug === 'page-templates/landing-cyberpunk.php';
+        }
+
+        if (!$is_landing_template && is_front_page()) {
+            $front_page_id = (int) get_option('page_on_front');
+            if ($front_page_id > 0) {
+                $is_landing_template = get_page_template_slug($front_page_id) === 'page-templates/landing-cyberpunk.php';
+            }
+        }
+
+        if ($is_landing_template && !empty($manifest['assets/src/js/modal.js']['file'])) {
             wp_enqueue_script(
                 'cyberpunk-modal',
                 $theme_uri . '/assets/dist/' . $manifest['assets/src/js/modal.js']['file'],

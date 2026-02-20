@@ -102,6 +102,7 @@
   width: fit-content;
   max-width: fit-content;
   margin-inline: auto;
+  text-align: center;
 }
 
 @include breakpoints.cp-up(md) {
