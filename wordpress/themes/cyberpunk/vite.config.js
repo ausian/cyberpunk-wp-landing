@@ -8,7 +8,8 @@ export default defineConfig({
     manifest: true,
     rollupOptions: {
       input: {
-        main: 'assets/src/js/main.js'
+        main: 'assets/src/js/main.js',
+        modal: 'assets/src/js/modal.js'
       },
       output: {
         entryFileNames: 'assets/[name].[hash].js',

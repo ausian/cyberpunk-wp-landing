@@ -31,6 +31,22 @@ npm run dev        # watcher: пересобирает при изменении
 Vite собирает ассеты в:
 `wordpress/themes/cyberpunk/assets/dist`
 
+## Проверка отправки формы (MailHog)
+В проект добавлен локальный почтовый перехватчик `MailHog` для проверки формы из секции `promo-form`.
+
+После отправки формы:
+- статус на сайте должен быть `?promo_form_status=success`
+- письмо должно появиться в интерфейсе MailHog: [http://localhost:8025](http://localhost:8025)
+
+## JavaScript-интерактив
+Добавлена модалка в секции `hero`:
+- вызов в секции: `wordpress/themes/cyberpunk/template-parts/sections/hero.php`
+- компонент модалки: `wordpress/themes/cyberpunk/template-parts/components/modal.php`
+- JS (чистый): `wordpress/themes/cyberpunk/assets/src/js/modal.js`
+- стили: `wordpress/themes/cyberpunk/assets/src/scss/components/_modal.scss`
+
+Модалка открывается по кнопке «Узнать больше».
+
 ## Остановка окружения
 ```bash
 docker compose down

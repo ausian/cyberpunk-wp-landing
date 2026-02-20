@@ -17,6 +17,7 @@ $hero_title = is_string($hero_badge_title) && $hero_badge_title !== '' ? $hero_b
 $hero_button_url = '#buy-game';
 $hero_button_label = 'Узнать больше';
 $hero_button_target = '_self';
+$hero_modal_id = 'hero-modal';
 
 if (is_array($hero_badge_button)) {
     if (!empty($hero_badge_button['url']) && is_string($hero_badge_button['url'])) {
@@ -32,7 +33,6 @@ if (is_array($hero_badge_button)) {
     }
 }
 
-// ACF clone (display=group) обычно возвращает массив под ключом hero_background.
 $bg_mobile = is_array($hero_background) && isset($hero_background['mobile_image']) && is_array($hero_background['mobile_image']) ? $hero_background['mobile_image'] : null;
 $bg_tablet = is_array($hero_background) && isset($hero_background['tablet_image']) && is_array($hero_background['tablet_image']) ? $hero_background['tablet_image'] : null;
 $bg_desktop = is_array($hero_background) && isset($hero_background['desktop_image']) && is_array($hero_background['desktop_image']) ? $hero_background['desktop_image'] : null;
@@ -109,7 +109,22 @@ $bg_alt = is_array($bg_desktop) && !empty($bg_desktop['alt']) ? (string) $bg_des
 
         <div class="s-hero__badge">
             <h1 id="hero-title" class="c-heading c-heading--display"><?php echo wp_kses($hero_title, ['br' => []]); ?></h1>
-            <a class="c-button c-button--large" href="<?php echo esc_url($hero_button_url); ?>" target="<?php echo esc_attr($hero_button_target); ?>"><?php echo esc_html($hero_button_label); ?></a>
+            <a
+                class="c-button c-button--large"
+                href="<?php echo esc_url($hero_button_url); ?>"
+                target="<?php echo esc_attr($hero_button_target); ?>"
+                data-modal-open="<?php echo esc_attr($hero_modal_id); ?>"
+            ><?php echo esc_html($hero_button_label); ?></a>
         </div>
     </div>
+
+    <?php
+    get_template_part('template-parts/components/modal', null, [
+        'id' => $hero_modal_id,
+        'title' => 'Cyberpunk 2077',
+        'description' => 'Погрузитесь в мир Найт-Сити: изучите платформы, акции и детали издания прямо на лендинге.',
+        'cta_url' => '#buy-game',
+        'cta_label' => 'Купить игру',
+    ]);
+    ?>
 </section>

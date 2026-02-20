@@ -16,18 +16,27 @@
     "src": "assets/fonts/roboto-regular.ttf"
   },
   "assets/src/js/main.js": {
-    "file": "assets/main.DSmj8Awe.js",
+    "file": "assets/main.CuUOw6aj.js",
     "name": "main",
     "src": "assets/src/js/main.js",
     "isEntry": true,
     "css": [
-      "assets/main.D7NCml6S.css"
+      "assets/main.BCKGLK7N.css"
     ],
     "assets": [
       "assets/roboto-light.BsZ710iL.ttf",
       "assets/roboto-regular.CN_pkOMA.ttf",
       "assets/roboto-bold.yTHeQuef.ttf",
       "assets/archangelsk.xeEQ_O3M.woff2"
+    ]
+  },
+  "assets/src/js/modal.js": {
+    "file": "assets/modal.D9rKShUu.js",
+    "name": "modal",
+    "src": "assets/src/js/modal.js",
+    "isEntry": true,
+    "css": [
+      "assets/modal.D3jW7gRb.css"
     ]
   }
 }

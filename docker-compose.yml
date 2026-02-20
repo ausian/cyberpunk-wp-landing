@@ -29,12 +29,24 @@ services:
       WORDPRESS_DB_USER: wordpress
       WORDPRESS_DB_PASSWORD: wordpress
       WORDPRESS_DB_NAME: wordpress
+      WORDPRESS_CONFIG_EXTRA: |
+        define('CP_SMTP_HOST', 'mailhog');
+        define('CP_SMTP_PORT', 1025);
+        define('CP_SMTP_FROM', 'no-reply@example.com');
+        define('CP_SMTP_FROM_NAME', 'Cyberpunk Landing');
     ports:
       - "8080:80"
     volumes:
       - wp_data:/var/www/html
       - ./wordpress/themes/cyberpunk:/var/www/html/wp-content/themes/cyberpunk
       - ./docker/php/uploads.ini:/usr/local/etc/php/conf.d/uploads.ini:ro
+
+  mailhog:
+    image: mailhog/mailhog:v1.0.1
+    container_name: cyberpunk_mailhog
+    restart: unless-stopped
+    ports:
+      - "8025:8025"
 
   wpcli:
     image: wordpress:cli-php8.3

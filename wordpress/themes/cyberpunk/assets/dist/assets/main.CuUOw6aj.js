@@ -1,0 +1,1 @@
+const n=()=>{document.querySelectorAll(".s-promo-form__file-input").forEach(e=>{const t=e.closest(".s-promo-form__file")?.querySelector("[data-file-name]");t&&e.addEventListener("change",()=>{const o=e.files&&e.files[0]?e.files[0].name:"";t.textContent=o||"Файл не выбран"})})};document.addEventListener("DOMContentLoaded",()=>{n()});

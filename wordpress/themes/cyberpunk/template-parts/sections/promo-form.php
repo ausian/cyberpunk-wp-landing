@@ -68,6 +68,19 @@ $img_alt = $desktop_alt !== ''
 $top_shadow_mobile_url = get_theme_file_uri('/assets/images/section-shadows/top-shadow-mobile.webp');
 $top_shadow_tablet_url = get_theme_file_uri('/assets/images/section-shadows/top-shadow-tablet.webp');
 $top_shadow_desktop_url = get_theme_file_uri('/assets/images/section-shadows/top-shadow-desktop.webp');
+
+$status_raw = isset($_GET['promo_form_status']) ? wp_unslash($_GET['promo_form_status']) : '';
+$status = is_string($status_raw) ? sanitize_key($status_raw) : '';
+$status_messages = [
+    'success' => 'Форма успешно отправлена.',
+    'invalid_nonce' => 'Ошибка безопасности. Обновите страницу и попробуйте снова.',
+    'invalid_form' => 'Проверьте заполнение формы и попробуйте снова.',
+    'invalid_file' => 'Поддерживаются только файлы .png, .jpg, .jpeg, .pdf (до 10 МБ).',
+    'upload_error' => 'Не удалось загрузить файл. Попробуйте другой файл.',
+    'mail_error' => 'Не удалось отправить письмо. Попробуйте позже.',
+];
+$status_message = isset($status_messages[$status]) ? $status_messages[$status] : '';
+$status_type = $status === 'success' ? 'success' : 'error';
 ?>
 <section class="s-promo-form" aria-labelledby="promo-title">
     <picture class="s-promo-form__top-shadow" aria-hidden="true">
@@ -115,7 +128,16 @@ $top_shadow_desktop_url = get_theme_file_uri('/assets/images/section-shadows/top
                 <div class="c-text c-text--body c-editor-content"><?php echo wp_kses_post($description); ?></div>
             </div>
 
-            <form class="s-promo-form__form" action="#" method="post" enctype="multipart/form-data">
+            <?php if ($status_message !== '') : ?>
+                <p class="s-promo-form__status s-promo-form__status--<?php echo esc_attr($status_type); ?>" role="status">
+                    <?php echo esc_html($status_message); ?>
+                </p>
+            <?php endif; ?>
+
+            <form class="s-promo-form__form" action="<?php echo esc_url(admin_url('admin-post.php')); ?>" method="post" enctype="multipart/form-data">
+                <input type="hidden" name="action" value="cp_submit_promo_form">
+                <?php wp_nonce_field('cp_submit_promo_form', 'cp_promo_nonce'); ?>
+
                 <label class="s-promo-form__sr-only" for="promo-name">Как тебя зовут?</label>
                 <input
                     class="s-promo-form__input"
@@ -137,8 +159,9 @@ $top_shadow_desktop_url = get_theme_file_uri('/assets/images/section-shadows/top
                 >
 
                 <label class="s-promo-form__file">
-                    <input class="s-promo-form__file-input" type="file" name="promo_screenshot" accept="image/*">
+                    <input class="s-promo-form__file-input" type="file" name="promo_screenshot" accept=".png,.jpg,.jpeg,.pdf" required>
                     <span class="s-promo-form__file-label">Прикрепить скриншот</span>
+                    <span class="s-promo-form__file-name" data-file-name>Файл не выбран</span>
                     <span class="s-promo-form__file-types">.png / .jpg / .pdf</span>
                 </label>
 
