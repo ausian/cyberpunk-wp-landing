@@ -3,6 +3,10 @@
 ## Что внутри
 - `WordPress + MySQL` через `docker compose`
 - Тема `cyberpunk` подключена и активируется автоматически
+- Репозиторий содержит текущее состояние контента:
+  - дамп БД: `docker/mysql/init/00-seed.sql`
+  - плагины: `wordpress/content/plugins`
+  - медиа: `wordpress/content/uploads`
 - `SCSS` в теме собирается через `Vite`
 - Отдельный watcher для авто-сборки стилей/ассетов
 
@@ -11,6 +15,7 @@
    ```bash
    docker compose up -d
    ```
+   При первом запуске автоматически импортируется БД и контент из репозитория.
 2. Открыть сайт: [http://localhost:8080](http://localhost:8080)
 3. Админка: [http://localhost:8080/wp-admin](http://localhost:8080/wp-admin)
    - Логин: `admin`
@@ -56,4 +61,10 @@ Vite собирает ассеты в:
 ## Остановка окружения
 ```bash
 docker compose down
+```
+
+## Полная переинициализация (с чистого состояния из репозитория)
+```bash
+docker compose down -v
+docker compose up -d
 ```

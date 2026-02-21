@@ -1,12 +1,13 @@
 #!/bin/sh
 set -eu
+WP_CMD="php -d memory_limit=512M /usr/local/bin/wp"
 
 if [ ! -f /var/www/html/wp-load.php ]; then
-  wp core download --path=/var/www/html --allow-root
+  $WP_CMD core download --path=/var/www/html --allow-root
 fi
 
 if [ ! -f /var/www/html/wp-config.php ]; then
-  wp config create \
+  $WP_CMD config create \
     --path=/var/www/html \
     --dbname="${WORDPRESS_DB_NAME}" \
     --dbuser="${WORDPRESS_DB_USER}" \
@@ -16,8 +17,8 @@ if [ ! -f /var/www/html/wp-config.php ]; then
     --allow-root
 fi
 
-if ! wp core is-installed --path=/var/www/html --allow-root; then
-  until wp core install \
+if ! $WP_CMD core is-installed --path=/var/www/html --allow-root; then
+  until $WP_CMD core install \
     --path=/var/www/html \
     --url="http://localhost:8080" \
     --title="Cyberpunk 2077" \
@@ -30,7 +31,7 @@ if ! wp core is-installed --path=/var/www/html --allow-root; then
   done
 fi
 
-wp theme activate cyberpunk --path=/var/www/html --allow-root
-wp option update blogdescription "Cyberpunk local site" --path=/var/www/html --allow-root
-wp option update permalink_structure '/%postname%/' --path=/var/www/html --allow-root
-wp rewrite flush --hard --path=/var/www/html --allow-root
+$WP_CMD theme activate cyberpunk --path=/var/www/html --allow-root
+$WP_CMD option update blogdescription "Cyberpunk local site" --path=/var/www/html --allow-root
+$WP_CMD option update permalink_structure '/%postname%/' --path=/var/www/html --allow-root
+$WP_CMD rewrite flush --hard --path=/var/www/html --allow-root

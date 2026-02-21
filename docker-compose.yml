@@ -11,6 +11,7 @@ services:
     command: --default-authentication-plugin=mysql_native_password
     volumes:
       - db_data:/var/lib/mysql
+      - ./docker/mysql/init:/docker-entrypoint-initdb.d:ro
     healthcheck:
       test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-proot"]
       interval: 5s
@@ -41,6 +42,8 @@ services:
     volumes:
       - wp_data:/var/www/html
       - ./wordpress/themes/cyberpunk:/var/www/html/wp-content/themes/cyberpunk
+      - ./wordpress/content/plugins:/var/www/html/wp-content/plugins
+      - ./wordpress/content/uploads:/var/www/html/wp-content/uploads
       - ./docker/php/uploads.ini:/usr/local/etc/php/conf.d/uploads.ini:ro
       - ./docker/apache/cache-control.conf:/etc/apache2/conf-enabled/cache-control.conf:ro
 
@@ -64,10 +67,14 @@ services:
       WORDPRESS_DB_USER: wordpress
       WORDPRESS_DB_PASSWORD: wordpress
       WORDPRESS_DB_NAME: wordpress
+      HOME: /tmp
+      WP_CLI_CACHE_DIR: /tmp/wp-cli-cache
     user: "33:33"
     volumes:
       - wp_data:/var/www/html
       - ./wordpress/themes/cyberpunk:/var/www/html/wp-content/themes/cyberpunk
+      - ./wordpress/content/plugins:/var/www/html/wp-content/plugins
+      - ./wordpress/content/uploads:/var/www/html/wp-content/uploads
       - ./docker/wp-init.sh:/usr/local/bin/wp-init.sh:ro
     working_dir: /var/www/html
     entrypoint: ["sh", "/usr/local/bin/wp-init.sh"]
