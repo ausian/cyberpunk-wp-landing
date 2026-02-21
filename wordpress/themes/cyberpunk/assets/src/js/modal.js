@@ -1,5 +1,3 @@
-import '../scss/components/_modal.scss';
-
 const initModal = () => {
   const openButtons = document.querySelectorAll('[data-modal-open]');
 

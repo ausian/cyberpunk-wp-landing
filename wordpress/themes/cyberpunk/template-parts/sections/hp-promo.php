@@ -24,17 +24,22 @@ $resolve_image = static function ($image): array {
     if (is_array($image)) {
         $url = isset($image['url']) && is_string($image['url']) ? $image['url'] : '';
         $alt = isset($image['alt']) && is_string($image['alt']) ? $image['alt'] : '';
-        return [$url, $alt];
+        $width = isset($image['width']) ? (int) $image['width'] : 0;
+        $height = isset($image['height']) ? (int) $image['height'] : 0;
+        return [$url, $alt, $width, $height];
     }
 
     if (is_numeric($image) && (int) $image > 0) {
         $id = (int) $image;
         $url = (string) wp_get_attachment_image_url($id, 'full');
         $alt = (string) get_post_meta($id, '_wp_attachment_image_alt', true);
-        return [$url, $alt];
+        $src = wp_get_attachment_image_src($id, 'full');
+        $width = is_array($src) && isset($src[1]) ? (int) $src[1] : 0;
+        $height = is_array($src) && isset($src[2]) ? (int) $src[2] : 0;
+        return [$url, $alt, $width, $height];
     }
 
-    return ['', ''];
+    return ['', '', 0, 0];
 };
 
 $resolve_adaptive_image = static function ($adaptive): array {
@@ -50,14 +55,16 @@ $resolve_adaptive_image = static function ($adaptive): array {
 };
 
 $adaptive_sources = $resolve_adaptive_image($hp_adaptive_image);
-[$mobile_url, $mobile_alt] = $resolve_image($adaptive_sources['mobile']);
-[$tablet_url, $tablet_alt] = $resolve_image($adaptive_sources['tablet']);
-[$desktop_url, $desktop_alt] = $resolve_image($adaptive_sources['desktop']);
+[$mobile_url, $mobile_alt, $mobile_width, $mobile_height] = $resolve_image($adaptive_sources['mobile']);
+[$tablet_url, $tablet_alt, $tablet_width, $tablet_height] = $resolve_image($adaptive_sources['tablet']);
+[$desktop_url, $desktop_alt, $desktop_width, $desktop_height] = $resolve_image($adaptive_sources['desktop']);
 
 $image_url = $desktop_url !== '' ? $desktop_url : ($tablet_url !== '' ? $tablet_url : $mobile_url);
 $image_alt = $desktop_alt !== ''
     ? $desktop_alt
     : ($tablet_alt !== '' ? $tablet_alt : ($mobile_alt !== '' ? $mobile_alt : $title));
+$image_width = $desktop_width > 0 ? $desktop_width : ($tablet_width > 0 ? $tablet_width : $mobile_width);
+$image_height = $desktop_height > 0 ? $desktop_height : ($tablet_height > 0 ? $tablet_height : $mobile_height);
 
 $list_title = '';
 $list_items = [];
@@ -114,6 +121,8 @@ $top_shadow_desktop_url = get_theme_file_uri('/assets/images/section-shadows/top
             role="presentation"
             loading="lazy"
             decoding="async"
+            width="412"
+            height="90"
         >
     </picture>
 
@@ -129,7 +138,14 @@ $top_shadow_desktop_url = get_theme_file_uri('/assets/images/section-shadows/top
                         <source media="(max-width: 1023px)" srcset="<?php echo esc_url($tablet_url); ?>">
                     <?php endif; ?>
 
-                    <img src="<?php echo esc_url($image_url); ?>" alt="<?php echo esc_attr($image_alt); ?>" loading="lazy" decoding="async">
+                    <img
+                        src="<?php echo esc_url($image_url); ?>"
+                        alt="<?php echo esc_attr($image_alt); ?>"
+                        loading="lazy"
+                        decoding="async"
+                        <?php if ($image_width > 0) : ?>width="<?php echo esc_attr((string) $image_width); ?>"<?php endif; ?>
+                        <?php if ($image_height > 0) : ?>height="<?php echo esc_attr((string) $image_height); ?>"<?php endif; ?>
+                    >
                 </picture>
             <?php endif; ?>
         </div>
@@ -157,7 +173,7 @@ $top_shadow_desktop_url = get_theme_file_uri('/assets/images/section-shadows/top
                                     ? $item['text']
                                     : (isset($item['hp_icon_list_text']) && is_string($item['hp_icon_list_text']) ? $item['hp_icon_list_text'] : '');
 
-                                [$item_icon_url, $item_icon_alt] = $resolve_image($item_icon);
+                                [$item_icon_url, $item_icon_alt, $item_icon_width, $item_icon_height] = $resolve_image($item_icon);
                                 if ($item_text === '') {
                                     continue;
                                 }
@@ -170,6 +186,8 @@ $top_shadow_desktop_url = get_theme_file_uri('/assets/images/section-shadows/top
                                             alt="<?php echo esc_attr($item_icon_alt !== '' ? $item_icon_alt : ''); ?>"
                                             loading="lazy"
                                             decoding="async"
+                                            <?php if ($item_icon_width > 0) : ?>width="<?php echo esc_attr((string) $item_icon_width); ?>"<?php endif; ?>
+                                            <?php if ($item_icon_height > 0) : ?>height="<?php echo esc_attr((string) $item_icon_height); ?>"<?php endif; ?>
                                         >
                                     <?php endif; ?>
                                     <span><?php echo esc_html($item_text); ?></span>

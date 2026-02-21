@@ -44,10 +44,11 @@
   align-items: center;
   text-decoration: none;
   color: inherit;
-
+  
   img {
     display: block;
-    width: clamp(200px, 20vw, 296px);
+    height: 50px;
+    width: auto;
   }
 }
 
@@ -142,7 +143,12 @@
     width: auto;
     margin-inline: 0;
   }
+
+  .s-hero__brand img {
+    height: 70px;
+  }
 }
+
 
 @include breakpoints.cp-up(lg) {
   .s-hero__container {

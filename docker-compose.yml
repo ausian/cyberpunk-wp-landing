@@ -21,6 +21,8 @@ services:
     image: wordpress:6.6-php8.3-apache
     container_name: cyberpunk_wp
     restart: unless-stopped
+    command: >
+      sh -c "a2enmod headers expires >/dev/null 2>&1 && apache2-foreground"
     depends_on:
       db:
         condition: service_healthy
@@ -40,6 +42,7 @@ services:
       - wp_data:/var/www/html
       - ./wordpress/themes/cyberpunk:/var/www/html/wp-content/themes/cyberpunk
       - ./docker/php/uploads.ini:/usr/local/etc/php/conf.d/uploads.ini:ro
+      - ./docker/apache/cache-control.conf:/etc/apache2/conf-enabled/cache-control.conf:ro
 
   mailhog:
     image: mailhog/mailhog:v1.0.1

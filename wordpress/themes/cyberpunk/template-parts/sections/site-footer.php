@@ -14,23 +14,28 @@ $resolve_image = static function ($image): array {
     if (is_array($image)) {
         $url = isset($image['url']) && is_string($image['url']) ? $image['url'] : '';
         $alt = isset($image['alt']) && is_string($image['alt']) ? $image['alt'] : '';
-        return [$url, $alt];
+        $width = isset($image['width']) ? (int) $image['width'] : 0;
+        $height = isset($image['height']) ? (int) $image['height'] : 0;
+        return [$url, $alt, $width, $height];
     }
 
     if (is_numeric($image) && (int) $image > 0) {
         $id = (int) $image;
         $url = (string) wp_get_attachment_image_url($id, 'full');
         $alt = (string) get_post_meta($id, '_wp_attachment_image_alt', true);
-        return [$url, $alt];
+        $src = wp_get_attachment_image_src($id, 'full');
+        $width = is_array($src) && isset($src[1]) ? (int) $src[1] : 0;
+        $height = is_array($src) && isset($src[2]) ? (int) $src[2] : 0;
+        return [$url, $alt, $width, $height];
     }
 
-    return ['', ''];
+    return ['', '', 0, 0];
 };
 
 $parsed_logos = [];
 if (is_array($footer_logos)) {
     foreach ($footer_logos as $logo) {
-        [$logo_url, $logo_alt] = $resolve_image($logo);
+        [$logo_url, $logo_alt, $logo_width, $logo_height] = $resolve_image($logo);
         if ($logo_url === '') {
             continue;
         }
@@ -38,6 +43,8 @@ if (is_array($footer_logos)) {
         $parsed_logos[] = [
             'url' => $logo_url,
             'alt' => $logo_alt,
+            'width' => $logo_width,
+            'height' => $logo_height,
         ];
     }
 }
@@ -94,7 +101,14 @@ $copyright = is_string($footer_copyright) && $footer_copyright !== ''
             <div class="c-container s-site-footer__container">
                 <div class="s-site-footer__logos">
                     <?php foreach ($parsed_logos as $logo) : ?>
-                        <img src="<?php echo esc_url($logo['url']); ?>" alt="<?php echo esc_attr($logo['alt']); ?>" loading="lazy" decoding="async">
+                        <img
+                            src="<?php echo esc_url($logo['url']); ?>"
+                            alt="<?php echo esc_attr($logo['alt']); ?>"
+                            loading="lazy"
+                            decoding="async"
+                            <?php if (!empty($logo['width'])) : ?>width="<?php echo esc_attr((string) $logo['width']); ?>"<?php endif; ?>
+                            <?php if (!empty($logo['height'])) : ?>height="<?php echo esc_attr((string) $logo['height']); ?>"<?php endif; ?>
+                        >
                     <?php endforeach; ?>
                 </div>
             </div>

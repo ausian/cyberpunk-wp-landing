@@ -19,6 +19,10 @@
   color: var(--cp-color-text-secondary);
 }
 
+.s-intro .c-editor-content b,
+.s-intro .c-editor-content strong {
+  color: var(--cp-color-brand-cyan-contrast);
+}
 
 .s-intro__gallery {
   display: grid;

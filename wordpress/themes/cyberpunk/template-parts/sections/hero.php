@@ -43,6 +43,11 @@ $bg_mobile_url = is_array($bg_mobile) && !empty($bg_mobile['url']) ? (string) $b
 
 $bg_img_url = $bg_desktop_url !== '' ? $bg_desktop_url : ($bg_tablet_url !== '' ? $bg_tablet_url : $bg_mobile_url);
 $bg_alt = is_array($bg_desktop) && !empty($bg_desktop['alt']) ? (string) $bg_desktop['alt'] : $hero_title;
+$bg_width = is_array($bg_desktop) && !empty($bg_desktop['width']) ? (int) $bg_desktop['width'] : 0;
+$bg_height = is_array($bg_desktop) && !empty($bg_desktop['height']) ? (int) $bg_desktop['height'] : 0;
+
+$logo_width = is_array($hero_logo) && !empty($hero_logo['width']) ? (int) $hero_logo['width'] : 0;
+$logo_height = is_array($hero_logo) && !empty($hero_logo['height']) ? (int) $hero_logo['height'] : 0;
 ?>
 <section class="s-hero" aria-labelledby="hero-title">
     <?php if ($bg_img_url !== '') : ?>
@@ -56,7 +61,15 @@ $bg_alt = is_array($bg_desktop) && !empty($bg_desktop['alt']) ? (string) $bg_des
                     <source media="(max-width: 1279px)" srcset="<?php echo esc_url($bg_tablet_url); ?>">
                 <?php endif; ?>
 
-                <img src="<?php echo esc_url($bg_img_url); ?>" alt="<?php echo esc_attr($bg_alt); ?>" loading="lazy" decoding="async">
+                <img
+                    src="<?php echo esc_url($bg_img_url); ?>"
+                    alt="<?php echo esc_attr($bg_alt); ?>"
+                    loading="eager"
+                    fetchpriority="high"
+                    decoding="async"
+                    <?php if ($bg_width > 0) : ?>width="<?php echo esc_attr((string) $bg_width); ?>"<?php endif; ?>
+                    <?php if ($bg_height > 0) : ?>height="<?php echo esc_attr((string) $bg_height); ?>"<?php endif; ?>
+                >
             </picture>
         </div>
     <?php endif; ?>
@@ -65,7 +78,15 @@ $bg_alt = is_array($bg_desktop) && !empty($bg_desktop['alt']) ? (string) $bg_des
         <header class="s-hero__topbar">
             <a class="s-hero__brand" href="<?php echo esc_url(home_url('/')); ?>" aria-label="На главную">
                 <?php if (is_array($hero_logo) && !empty($hero_logo['url'])) : ?>
-                    <img src="<?php echo esc_url((string) $hero_logo['url']); ?>" alt="<?php echo esc_attr(!empty($hero_logo['alt']) ? (string) $hero_logo['alt'] : get_bloginfo('name')); ?>" loading="lazy" decoding="async">
+                    <img
+                        src="<?php echo esc_url((string) $hero_logo['url']); ?>"
+                        alt="<?php echo esc_attr(!empty($hero_logo['alt']) ? (string) $hero_logo['alt'] : get_bloginfo('name')); ?>"
+                        loading="eager"
+                        fetchpriority="high"
+                        decoding="async"
+                        <?php if ($logo_width > 0) : ?>width="<?php echo esc_attr((string) $logo_width); ?>"<?php endif; ?>
+                        <?php if ($logo_height > 0) : ?>height="<?php echo esc_attr((string) $logo_height); ?>"<?php endif; ?>
+                    >
                 <?php else : ?>
                     <?php bloginfo('name'); ?>
                 <?php endif; ?>
@@ -81,6 +102,8 @@ $bg_alt = is_array($bg_desktop) && !empty($bg_desktop['alt']) ? (string) $bg_des
 
                             $icon_url = is_array($icon) && !empty($icon['url']) ? (string) $icon['url'] : '';
                             $icon_alt = is_array($icon) && !empty($icon['alt']) ? (string) $icon['alt'] : 'Иконка ' . $icon_number;
+                            $icon_width = is_array($icon) && !empty($icon['width']) ? (int) $icon['width'] : 0;
+                            $icon_height = is_array($icon) && !empty($icon['height']) ? (int) $icon['height'] : 0;
 
                             $link_url = is_array($link) && !empty($link['url']) ? (string) $link['url'] : '#';
                             $link_title = is_array($link) && !empty($link['title']) ? (string) $link['title'] : $icon_alt;
@@ -96,7 +119,14 @@ $bg_alt = is_array($bg_desktop) && !empty($bg_desktop['alt']) ? (string) $bg_des
                                     aria-label="<?php echo esc_attr($link_title); ?>"
                                 >
                                     <?php if ($icon_url !== '') : ?>
-                                        <img src="<?php echo esc_url($icon_url); ?>" alt="<?php echo esc_attr($icon_alt); ?>" loading="lazy" decoding="async">
+                                        <img
+                                            src="<?php echo esc_url($icon_url); ?>"
+                                            alt="<?php echo esc_attr($icon_alt); ?>"
+                                            loading="lazy"
+                                            decoding="async"
+                                            <?php if ($icon_width > 0) : ?>width="<?php echo esc_attr((string) $icon_width); ?>"<?php endif; ?>
+                                            <?php if ($icon_height > 0) : ?>height="<?php echo esc_attr((string) $icon_height); ?>"<?php endif; ?>
+                                        >
                                     <?php else : ?>
                                         <?php echo esc_html($link_title); ?>
                                     <?php endif; ?>
